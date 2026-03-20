@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gói cước Internet - Viettel Telecom</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <span><i class="fas fa-phone"></i> Hotline: <strong>18008098</strong> (Miễn phí 24/7)</span>
+      <div class="top-bar-right">
+        <a href="#" class="near-store-link"><i class="fas fa-map-marker-alt"></i> Cửa hàng gần tôi</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/viettel-wordmark.svg" alt="viettel" class="logo-wordmark" />
+      </a>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Trang chủ</a></li>
+          <li class="active"><a href="internet.html">Gói cước Internet</a></li>
+          <li><a href="dang-ky.html">Đăng ký</a></li>
+          <li><a href="dang-nhap.html">Đăng nhập</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-search" id="searchToggle"><i class="fas fa-search"></i></button>
+        <a href="dang-nhap.html" class="btn btn-login">Đăng nhập</a>
+        <button class="btn-hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="text" placeholder="Tìm kiếm gói cước..." id="searchInput" />
+        <button><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" style="justify-content:center;margin-bottom:16px">
+        <a href="index.html" style="color:rgba(255,255,255,0.7)">Trang chủ</a>
+        <span style="color:rgba(255,255,255,0.5)"><i class="fas fa-chevron-right"></i></span>
+        <span style="color:rgba(255,255,255,0.7)">Sản phẩm dịch vụ</span>
+        <span style="color:rgba(255,255,255,0.5)"><i class="fas fa-chevron-right"></i></span>
+        <span style="color:white;font-weight:700">Internet</span>
+      </nav>
+      <h1><i class="fas fa-wifi"></i> Gói cước Internet</h1>
+      <p>Lựa chọn gói Internet phù hợp - Tốc độ cao, ổn định, giá cước hấp dẫn</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- SPEED COMPARE BAR -->
+    <section style="background:white;padding:36px 0;border-bottom:1px solid #f0f0f0;">
+      <div class="container">
+        <div class="why-grid" style="gap:20px">
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <h4>Tốc độ tối đa 1Gbps</h4>
+            <p>Kết nối siêu tốc cho toàn bộ thiết bị trong nhà</p>
+          </div>
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-infinity"></i></div>
+            <h4>Không giới hạn dung lượng</h4>
+            <p>Tải, stream, gaming thoải mái không lo tốc độ bị giảm</p>
+          </div>
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-tools"></i></div>
+            <h4>Hỗ trợ kỹ thuật 24/7</h4>
+            <p>Đội ngũ kỹ thuật viên luôn sẵn sàng xử lý sự cố</p>
+          </div>
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-gift"></i></div>
+            <h4>Ưu đãi hấp dẫn</h4>
+            <p>Miễn phí lắp đặt, tặng modem WiFi 6 cho gói cao</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section class="section-packages">
+      <div class="container">
+        <div class="section-header">
+          <h2>Bảng giá gói cước Internet</h2>
+          <p>Tất cả gói cước đều bao gồm cáp quang FTTH, không giới hạn băng thông</p>
+        </div>
+
+        <div class="packages-tabs">
+          <button class="tab-btn active" data-tab="home">Hộ gia đình</button>
+          <button class="tab-btn" data-tab="business">Doanh nghiệp</button>
+          <button class="tab-btn" data-tab="combo">Gói Combo</button>
+        </div>
+
+        <!-- HOME PACKAGES -->
+        <div class="packages-grid" id="tab-home">
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Gói cơ bản</span>
+              <h3>F30</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">170<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Download: <strong>30 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Upload: <strong>30 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Không giới hạn dung lượng</li>
+              <li><i class="fas fa-check"></i> Modem WiFi basic</li>
+              <li><i class="fas fa-check"></i> Hỗ trợ 24/7</li>
+              <li class="disabled"><i class="fas fa-times"></i> WiFi 6 Mesh</li>
+            </ul>
+            <a href="dang-ky.html?goi=F30" class="btn btn-outline-red">Đăng ký F30</a>
+          </div>
+
+          <div class="package-card featured">
+            <div class="badge-hot">PHỔ BIẾN</div>
+            <div class="package-header">
+              <span class="package-type">Gói tiêu chuẩn</span>
+              <h3>F100</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">250<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Download: <strong>100 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Upload: <strong>100 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Không giới hạn dung lượng</li>
+              <li><i class="fas fa-check"></i> Tặng Modem WiFi 6</li>
+              <li><i class="fas fa-check"></i> Hỗ trợ 24/7</li>
+              <li><i class="fas fa-check"></i> 3 tháng TV360 miễn phí</li>
+            </ul>
+            <a href="dang-ky.html?goi=F100" class="btn btn-primary">Đăng ký F100</a>
+          </div>
+
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Gói nâng cao</span>
+              <h3>F200</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">350<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Download: <strong>200 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Upload: <strong>200 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Không giới hạn dung lượng</li>
+              <li><i class="fas fa-check"></i> Tặng Modem WiFi 6 Pro</li>
+              <li><i class="fas fa-check"></i> Hỗ trợ 24/7</li>
+              <li><i class="fas fa-check"></i> 6 tháng TV360 miễn phí</li>
+            </ul>
+            <a href="dang-ky.html?goi=F200" class="btn btn-outline-red">Đăng ký F200</a>
+          </div>
+
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Gói Gigabit</span>
+              <h3>G1000</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">500<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Download: <strong>1000 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Upload: <strong>1000 Mbps</strong></li>
+              <li><i class="fas fa-check"></i> Không giới hạn dung lượng</li>
+              <li><i class="fas fa-check"></i> Tặng Modem WiFi 6E Mesh</li>
+              <li><i class="fas fa-check"></i> Hỗ trợ ưu tiên VIP 24/7</li>
+              <li><i class="fas fa-check"></i> 12 tháng TV360 miễn phí</li>
+            </ul>
+            <a href="dang-ky.html?goi=G1000" class="btn btn-outline-red">Đăng ký G1000</a>
+          </div>
+        </div>
+
+        <!-- BUSINESS PACKAGES -->
+        <div class="packages-grid hidden" id="tab-business">
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Doanh nghiệp nhỏ</span>
+              <h3>BIZ 100</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">450<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> 100 Mbps đối xứng</li>
+              <li><i class="fas fa-check"></i> 1 IP tĩnh</li>
+              <li><i class="fas fa-check"></i> SLA 99.5%</li>
+              <li><i class="fas fa-check"></i> Hỗ trợ kỹ thuật 24/7</li>
+            </ul>
+            <a href="dang-ky.html?goi=BIZ100" class="btn btn-outline-red">Đăng ký</a>
+          </div>
+          <div class="package-card featured">
+            <div class="badge-hot">BEST SELLER</div>
+            <div class="package-header">
+              <span class="package-type">Doanh nghiệp vừa</span>
+              <h3>BIZ 500</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">900<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> 500 Mbps đối xứng</li>
+              <li><i class="fas fa-check"></i> 5 IP tĩnh</li>
+              <li><i class="fas fa-check"></i> SLA 99.9%</li>
+              <li><i class="fas fa-check"></i> Quản lý tài khoản riêng</li>
+              <li><i class="fas fa-check"></i> Báo cáo lưu lượng</li>
+            </ul>
+            <a href="dang-ky.html?goi=BIZ500" class="btn btn-primary">Đăng ký</a>
+          </div>
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Doanh nghiệp lớn</span>
+              <h3>BIZ 1000</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">1.5<sup>Tr/tháng</sup></span>
+              <span class="period"></span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> 1000 Mbps đối xứng</li>
+              <li><i class="fas fa-check"></i> 16 IP tĩnh</li>
+              <li><i class="fas fa-check"></i> SLA 99.99%</li>
+              <li><i class="fas fa-check"></i> Kênh nội dung ưu tiên</li>
+              <li><i class="fas fa-check"></i> Backup link</li>
+            </ul>
+            <a href="dang-ky.html?goi=BIZ1000" class="btn btn-outline-red">Liên hệ báo giá</a>
+          </div>
+        </div>
+
+        <!-- COMBO PACKAGES -->
+        <div class="packages-grid hidden" id="tab-combo">
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Combo cơ bản</span>
+              <h3>Internet + TV360</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">320<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Internet 100 Mbps</li>
+              <li><i class="fas fa-check"></i> TV360 cơ bản 150+ kênh</li>
+              <li><i class="fas fa-check"></i> Modem WiFi + đầu thu TV</li>
+              <li><i class="fas fa-check"></i> Miễn phí lắp đặt</li>
+            </ul>
+            <a href="dang-ky.html?goi=COMBO1" class="btn btn-outline-red">Đăng ký Combo 1</a>
+          </div>
+
+          <div class="package-card featured">
+            <div class="badge-hot">GIÁ TRỊ NHẤT</div>
+            <div class="package-header">
+              <span class="package-type">Combo cao cấp</span>
+              <h3>Internet + TV + Camera</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">480<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Internet 200 Mbps</li>
+              <li><i class="fas fa-check"></i> TV360 Premium 300+ kênh</li>
+              <li><i class="fas fa-check"></i> 2 Camera AI ngoài trời</li>
+              <li><i class="fas fa-check"></i> Lưu trữ cloud 30 ngày</li>
+              <li><i class="fas fa-check"></i> App quản lý Viettel Home</li>
+            </ul>
+            <a href="dang-ky.html?goi=COMBO2" class="btn btn-primary">Đăng ký Combo 2</a>
+          </div>
+
+          <div class="package-card">
+            <div class="package-header">
+              <span class="package-type">Combo gia đình</span>
+              <h3>Smart Home</h3>
+            </div>
+            <div class="package-price">
+              <span class="price">690<sup>K</sup></span>
+              <span class="period">/tháng</span>
+            </div>
+            <ul class="package-features">
+              <li><i class="fas fa-check"></i> Internet 500 Mbps</li>
+              <li><i class="fas fa-check"></i> TV360 VIP 500+ kênh + VOD</li>
+              <li><i class="fas fa-check"></i> 4 Camera AI toàn nhà</li>
+              <li><i class="fas fa-check"></i> Lưu trữ cloud 90 ngày</li>
+              <li><i class="fas fa-check"></i> Smarthome Viettel</li>
+            </ul>
+            <a href="dang-ky.html?goi=COMBO3" class="btn btn-outline-red">Đăng ký Smart Home</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="promo-banner" style="padding-bottom:80px">
+      <div class="container">
+        <div class="promo-inner" style="justify-content:space-between;text-align:left">
+          <div>
+            <h2 style="color:white;font-size:28px;margin-bottom:12px">Cần tư vấn thêm?</h2>
+            <p style="color:rgba(255,255,255,0.85);font-size:15px">Đội ngũ tư vấn Viettel sẵn sàng hỗ trợ bạn chọn gói tốt nhất</p>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="tel:18008098" class="btn btn-white">
+              <i class="fas fa-phone"></i> Gọi 18008098
+            </a>
+            <a href="dang-ky.html" class="btn btn-outline-white">
+              <i class="fas fa-file-signature"></i> Đăng ký online
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <img src="images/viettel-wordmark.svg" alt="viettel" class="logo-wordmark" />
+            <p>Hệ thống bán hàng Viettel Telecom – Nhà cung cấp viễn thông hàng đầu Việt Nam.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Sản phẩm</h4>
+            <ul>
+              <li><a href="internet.html">Internet cáp quang</a></li>
+              <li><a href="#">TV360</a></li>
+              <li><a href="#">Camera</a></li>
+              <li><a href="#">Combo</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hỗ trợ</h4>
+            <ul>
+              <li><a href="#">Hướng dẫn đăng ký</a></li>
+              <li><a href="#">Chính sách bảo mật</a></li>
+              <li><a href="#">Điều khoản dịch vụ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Liên hệ</h4>
+            <ul class="contact-list">
+              <li><i class="fas fa-phone"></i> <strong>18008098</strong></li>
+              <li><i class="fas fa-envelope"></i> hotro@viettel.vn</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Viettel Telecom. Bảo lưu mọi quyền.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- MODAL ĐĂNG NHẬP OTP -->
+  <div class="login-modal-overlay" id="loginModalOverlay">
+    <div class="login-modal">
+      <div class="lm-screen" id="lmScreenPhone">
+        <button class="lm-close" id="lmClose"><i class="fas fa-times"></i></button>
+        <h2 class="lm-title">Đăng nhập</h2>
+        <p class="lm-subtitle">Lựa chọn dịch vụ</p>
+        <div class="lm-tabs">
+          <button class="lm-tab active" data-tab="mobile"><i class="fas fa-mobile-alt"></i> Di động</button>
+          <button class="lm-tab" data-tab="internet"><i class="fas fa-tv"></i> Internet/TV</button>
+        </div>
+        <div class="lm-input-wrap">
+          <label>Số điện thoại</label>
+          <input type="tel" id="lmPhone" placeholder="" maxlength="11" autocomplete="tel" />
+        </div>
+        <button class="lm-btn-otp" id="lmBtnOTP" disabled>Đăng nhập bằng OTP</button>
+        <div class="lm-divider">hoặc đăng nhập bằng</div>
+        <div class="lm-alt-methods">
+          <button class="lm-alt-btn" id="lmBtnPassword"><i class="fas fa-lock"></i><span>Mật khẩu</span></button>
+          <button class="lm-alt-btn" id="lmBtnQR"><i class="fas fa-qrcode"></i><span>QR Code</span></button>
+        </div>
+      </div>
+      <div class="lm-screen hidden" id="lmScreenOTP">
+        <button class="lm-back" id="lmBack"><i class="fas fa-chevron-left"></i></button>
+        <button class="lm-close" id="lmClose2"><i class="fas fa-times"></i></button>
+        <h2 class="lm-title" style="margin-top:10px">Nhập mã xác nhận</h2>
+        <p class="lm-otp-desc">Quý khách vui lòng nhập mã OTP được gửi về số điện thoại <strong id="lmPhoneDisplay"></strong> để thực hiện đăng nhập.</p>
+        <div class="lm-otp-inputs">
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+        </div>
+        <div class="lm-resend"><button class="lm-resend-btn" id="lmResend" disabled>Gửi lại OTP <span class="lm-resend-count" id="lmResendCount"></span></button></div>
+        <div class="lm-expiry" id="lmExpiry">OTP hết hạn sau 4:59</div>
+        <div class="lm-otp-actions">
+          <button class="lm-cancel" id="lmCancel">Hủy</button>
+          <button class="lm-confirm" id="lmConfirm" disabled>Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/store-locator.js"></script>
+</body>
+</html>

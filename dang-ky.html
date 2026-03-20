@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký dịch vụ - Viettel Telecom</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <span><i class="fas fa-phone"></i> Hotline: <strong>18008098</strong> (Miễn phí 24/7)</span>
+      <div class="top-bar-right">
+        <a href="#" class="near-store-link"><i class="fas fa-map-marker-alt"></i> Cửa hàng gần tôi</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/viettel-wordmark.svg" alt="viettel" class="logo-wordmark" />
+      </a>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Trang chủ</a></li>
+          <li class="active"><a href="dang-ky.html">Đăng ký dịch vụ</a></li>
+          <li><a href="internet.html">Gói cước</a></li>
+          <li><a href="dang-nhap.html">Đăng nhập</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="dang-nhap.html" class="btn btn-login">Đăng nhập</a>
+        <button class="btn-hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" style="justify-content:center;margin-bottom:16px">
+        <a href="index.html" style="color:rgba(255,255,255,0.7)">Trang chủ</a>
+        <span style="color:rgba(255,255,255,0.5)"><i class="fas fa-chevron-right"></i></span>
+        <span style="color:white;font-weight:700">Đăng ký dịch vụ</span>
+      </nav>
+      <h1><i class="fas fa-file-signature"></i> Đăng ký dịch vụ</h1>
+      <p>Điền thông tin bên dưới - chúng tôi sẽ liên hệ trong vòng 24 giờ</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="register-section">
+      <div class="container">
+        <div class="register-grid">
+
+          <!-- FORM -->
+          <div class="register-form-card">
+            <h2>Thông tin đăng ký</h2>
+            <p>Vui lòng điền đầy đủ thông tin để chúng tôi phục vụ bạn tốt nhất</p>
+
+            <form id="registerForm" novalidate>
+              <input type="hidden" id="packageInput" name="package" value="" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">Họ và tên <span>*</span></label>
+                  <input type="text" id="fullName" name="fullName" placeholder="Nguyễn Văn A" />
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Số điện thoại <span>*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="0912345678" />
+                  <span class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="email@example.com" />
+                <span class="form-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="address">Địa chỉ lắp đặt <span>*</span></label>
+                <input type="text" id="address" name="address" placeholder="Số nhà, tên đường, phường/xã..." />
+                <span class="form-error"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="province">Tỉnh/Thành phố <span>*</span></label>
+                  <select id="province" name="province">
+                    <option value="">-- Chọn tỉnh/thành phố --</option>
+                    <option>Hồ Chí Minh</option>
+                    <option>Hà Nội</option>
+                    <option>Đà Nẵng</option>
+                    <option>Cần Thơ</option>
+                    <option>Hải Phòng</option>
+                    <option>Bình Dương</option>
+                    <option>Đồng Nai</option>
+                    <option>An Giang</option>
+                    <option>Bà Rịa - Vũng Tàu</option>
+                    <option>Bình Phước</option>
+                    <option>Bình Thuận</option>
+                    <option>Cà Mau</option>
+                    <option>Kiên Giang</option>
+                    <option>Long An</option>
+                    <option>Tiền Giang</option>
+                    <option>Các tỉnh khác</option>
+                  </select>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="serviceType">Dịch vụ đăng ký</label>
+                  <select id="serviceType" name="serviceType">
+                    <option value="">-- Chọn dịch vụ --</option>
+                    <option>Internet cáp quang</option>
+                    <option>TV360 - Truyền hình</option>
+                    <option>Camera giám sát</option>
+                    <option>Combo Internet + TV360</option>
+                    <option>Combo đầy đủ (Internet + TV + Camera)</option>
+                    <option>5G Data di động</option>
+                    <option>5G Combo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="appointmentTime">Thời gian hẹn lắp đặt</label>
+                <select id="appointmentTime" name="appointmentTime">
+                  <option value="">-- Chọn khung giờ --</option>
+                  <option>Buổi sáng (8:00 - 12:00)</option>
+                  <option>Buổi chiều (13:00 - 17:00)</option>
+                  <option>Buổi tối (18:00 - 20:00)</option>
+                  <option>Tất cả các buổi đều được</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="note">Ghi chú</label>
+                <textarea id="note" name="note" placeholder="Thông tin bổ sung, yêu cầu đặc biệt..."></textarea>
+              </div>
+
+              <div class="form-submit">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-paper-plane"></i> Gửi đăng ký ngay
+                </button>
+              </div>
+              <p class="form-note">
+                <i class="fas fa-lock"></i> Thông tin của bạn được bảo mật tuyệt đối theo chính sách Viettel
+              </p>
+            </form>
+
+            <!-- Success message -->
+            <div id="formSuccess" class="form-success">
+              <div class="success-icon"><i class="fas fa-check"></i></div>
+              <h3>Đăng ký thành công!</h3>
+              <p>Cảm ơn bạn đã đăng ký dịch vụ Viettel. Đội ngũ tư vấn sẽ liên hệ với bạn trong vòng <strong>24 giờ</strong> làm việc.</p>
+              <br/>
+              <a href="index.html" class="btn btn-primary" style="margin: 0 auto; display: inline-flex;">
+                <i class="fas fa-home"></i> Về trang chủ
+              </a>
+            </div>
+          </div>
+
+          <!-- SIDEBAR INFO -->
+          <div class="register-info">
+
+            <div class="info-card selected-package">
+              <h3><i class="fas fa-box-open"></i> Gói dịch vụ đã chọn</h3>
+              <div class="pkg-name">Chưa chọn gói</div>
+              <div class="pkg-hint" style="font-size:13px; color:#888; margin-bottom: 8px;">Bạn có thể chọn gói từ trang sản phẩm</div>
+              <div class="pkg-price" style="font-size:16px;color:#333">Liên hệ để báo giá</div>
+              <div class="pkg-detail-list" id="pkgDetailList"></div>
+              <br/>
+              <a href="internet.html" class="btn btn-outline-red" style="font-size:13px;">
+                <i class="fas fa-list"></i> Xem tất cả gói cước
+              </a>
+            </div>
+
+            <div class="info-card">
+              <h3><i class="fas fa-list-ordered"></i> Quy trình lắp đặt</h3>
+              <div class="steps-list">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div><strong>Đăng ký</strong> – Điền form và gửi yêu cầu</div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div><strong>Xác nhận</strong> – Nhân viên gọi xác nhận trong 24h</div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div><strong>Hẹn lịch</strong> – Thống nhất thời gian lắp đặt</div>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <div><strong>Lắp đặt</strong> – Kỹ thuật viên đến lắp đặt tận nơi</div>
+                </div>
+                <div class="step">
+                  <div class="step-num">5</div>
+                  <div><strong>Sử dụng</strong> – Kích hoạt và hướng dẫn sử dụng</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3><i class="fas fa-headset"></i> Hotline hỗ trợ</h3>
+              <div style="font-size:28px;font-weight:900;color:var(--red);margin-bottom:6px">18008098</div>
+              <div style="font-size:13px;color:#666;margin-bottom:14px">Miễn phí - Hỗ trợ 24/7</div>
+              <div style="display:flex;gap:10px">
+                <a href="tel:18008098" class="btn btn-primary" style="font-size:13px;padding:9px 18px;">
+                  <i class="fas fa-phone"></i> Gọi ngay
+                </a>
+                <a href="#" class="btn btn-outline-red" style="font-size:13px;padding:9px 18px;">
+                  <i class="fab fa-facebook-messenger"></i> Chat
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Viettel Telecom. Bảo lưu mọi quyền.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- MODAL ĐĂNG NHẬP OTP -->
+  <div class="login-modal-overlay" id="loginModalOverlay">
+    <div class="login-modal">
+      <div class="lm-screen" id="lmScreenPhone">
+        <button class="lm-close" id="lmClose"><i class="fas fa-times"></i></button>
+        <h2 class="lm-title">Đăng nhập</h2>
+        <p class="lm-subtitle">Lựa chọn dịch vụ</p>
+        <div class="lm-tabs">
+          <button class="lm-tab active" data-tab="mobile"><i class="fas fa-mobile-alt"></i> Di động</button>
+          <button class="lm-tab" data-tab="internet"><i class="fas fa-tv"></i> Internet/TV</button>
+        </div>
+        <div class="lm-input-wrap">
+          <label>Số điện thoại</label>
+          <input type="tel" id="lmPhone" placeholder="" maxlength="11" autocomplete="tel" />
+        </div>
+        <button class="lm-btn-otp" id="lmBtnOTP" disabled>Đăng nhập bằng OTP</button>
+        <div class="lm-divider">hoặc đăng nhập bằng</div>
+        <div class="lm-alt-methods">
+          <button class="lm-alt-btn" id="lmBtnPassword"><i class="fas fa-lock"></i><span>Mật khẩu</span></button>
+          <button class="lm-alt-btn" id="lmBtnQR"><i class="fas fa-qrcode"></i><span>QR Code</span></button>
+        </div>
+      </div>
+      <div class="lm-screen hidden" id="lmScreenOTP">
+        <button class="lm-back" id="lmBack"><i class="fas fa-chevron-left"></i></button>
+        <button class="lm-close" id="lmClose2"><i class="fas fa-times"></i></button>
+        <h2 class="lm-title" style="margin-top:10px">Nhập mã xác nhận</h2>
+        <p class="lm-otp-desc">Quý khách vui lòng nhập mã OTP được gửi về số điện thoại <strong id="lmPhoneDisplay"></strong> để thực hiện đăng nhập.</p>
+        <div class="lm-otp-inputs">
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+        </div>
+        <div class="lm-resend"><button class="lm-resend-btn" id="lmResend" disabled>Gửi lại OTP <span class="lm-resend-count" id="lmResendCount"></span></button></div>
+        <div class="lm-expiry" id="lmExpiry">OTP hết hạn sau 4:59</div>
+        <div class="lm-otp-actions">
+          <button class="lm-cancel" id="lmCancel">Hủy</button>
+          <button class="lm-confirm" id="lmConfirm" disabled>Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/store-locator.js"></script>
+</body>
+</html>

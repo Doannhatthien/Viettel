@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gói Combo - Viettel Telecom</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ======= COMBO EXTRA STYLES ======= */
+    .policy-notice {
+      background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 100%);
+      border: 1px solid #ffe082;
+      border-left: 5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 28px 0 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .policy-notice i { color: #f59e0b; font-size: 22px; margin-top: 2px; flex-shrink: 0; }
+    .policy-notice h4 { font-size: 14px; font-weight: 800; color: #92400e; margin-bottom: 6px; }
+    .policy-notice p  { font-size: 13px; color: #78350f; line-height: 1.6; margin: 0; }
+    .policy-notice .hl { color: #EE0033; font-weight: 800; }
+
+    /* Filters */
+    .combo-filters { margin: 28px 0 0; }
+    .filter-label { font-size: 12px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn {
+      padding: 9px 20px; border-radius: 24px; border: 2px solid #e0e0e0;
+      background: white; font-size: 13px; font-weight: 700; color: #555;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .filter-btn:hover  { border-color: var(--red); color: var(--red); }
+    .filter-btn.active { background: var(--red); border-color: var(--red); color: white; }
+    .filter-btn .sub  { font-weight: 400; font-size: 11px; opacity: 0.85; }
+
+    /* Package card extras */
+    .pkg-ftth-compare { font-size: 12px; color: #aaa; text-decoration: line-through; margin-top: 4px; }
+    .pkg-saving {
+      display: inline-block; background: #e8f5e9; color: #2e7d32;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 10px; margin-top: 4px;
+    }
+    .pkg-area {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f0f8ff; border-radius: 6px; padding: 4px 10px;
+      font-size: 11px; color: #1565c0; font-weight: 600; margin-top: 6px;
+    }
+
+    /* Pricing table */
+    .pricing-table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); margin-top: 16px; }
+    .pricing-table { width: 100%; border-collapse: collapse; font-size: 13px; background: white; min-width: 920px; }
+    .pricing-table thead tr.main-header th {
+      background: var(--red); color: white; padding: 13px 12px; text-align: center; font-weight: 800;
+    }
+    .pricing-table thead tr.main-header th:first-child { text-align: left; border-radius: 12px 0 0 0; }
+    .pricing-table thead tr.main-header th:last-child  { border-radius: 0 12px 0 0; }
+    .pricing-table thead tr.sub-header th {
+      background: #ffd6df; color: #7a0020; padding: 8px 10px; text-align: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .pricing-table thead tr.sub-header th:first-child { background: #ffd6df; text-align: left; }
+    .pricing-table tbody tr:nth-child(even) { background: #fafafa; }
+    .pricing-table tbody tr:hover { background: #fff5f7; }
+    .pricing-table td { padding: 11px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+    .pricing-table td:first-child { font-weight: 800; white-space: nowrap; }
+    .pricing-table td.p-ftth { text-align: right; color: #666; font-weight: 600; white-space: nowrap; }
+    .pricing-table td.p-combo { text-align: right; color: var(--red); font-weight: 800; white-space: nowrap; }
+    .speed-tag { background: #e8f5ff; color: #1565c0; border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
+
+    /* Chips */
+    .combo-chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 0; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; background: white; border: 1px solid #e0e0e0; border-radius: 20px; padding: 7px 14px; font-size: 13px; }
+    .chip i { color: var(--red); }
+
+    @media (max-width: 600px) {
+      .filter-row { gap: 7px; }
+      .filter-btn { padding: 7px 14px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <span><i class="fas fa-phone"></i> Hotline: <strong>18008098</strong> (Miễn phí 24/7)</span>
+      <div class="top-bar-right">
+        <a href="#" class="near-store-link"><i class="fas fa-map-marker-alt"></i> Cửa hàng gần tôi</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/viettel-wordmark.svg" alt="viettel" class="logo-wordmark" />
+      </a>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Trang chủ</a></li>
+          <li class="has-dropdown active">
+            <a href="#">Sản phẩm dịch vụ <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="dang-ky.html?goi=F100"><i class="fas fa-wifi"></i> Internet</a>
+              <a href="dang-ky.html?service=tv360"><i class="fas fa-tv"></i> TV360</a>
+              <a href="dang-ky.html?service=camera"><i class="fas fa-camera"></i> Camera</a>
+              <a href="dang-ky.html?goi=COMBO2"><i class="fas fa-boxes"></i> Combo</a>
+              <a href="dang-ky.html?goi=5GDATA"><i class="fas fa-signal"></i> 5G Data</a>
+            </div>
+          </li>
+          <li><a href="dang-ky.html">Đăng ký</a></li>
+          <li><a href="dang-nhap.html">Đăng nhập</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-search" id="searchToggle"><i class="fas fa-search"></i></button>
+        <a href="dang-nhap.html" class="btn btn-login">Đăng nhập</a>
+        <button class="btn-hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="text" placeholder="Tìm kiếm gói Combo..." id="searchInput" />
+        <button><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" style="justify-content:center;margin-bottom:16px">
+        <a href="index.html" style="color:rgba(255,255,255,0.7)">Trang chủ</a>
+        <span style="color:rgba(255,255,255,0.5)"><i class="fas fa-chevron-right"></i></span>
+        <span style="color:rgba(255,255,255,0.7)">Sản phẩm dịch vụ</span>
+        <span style="color:rgba(255,255,255,0.5)"><i class="fas fa-chevron-right"></i></span>
+        <span style="color:white;font-weight:700">Combo</span>
+      </nav>
+      <h1><i class="fas fa-boxes"></i> Gói Combo Viettel</h1>
+      <p>Combo 03 dịch vụ: Internet FTTH + TV360 + Home Camera – Tiết kiệm hơn, trải nghiệm vượt trội</p>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- HIGHLIGHT FEATURES -->
+    <section style="background:white;padding:36px 0;border-bottom:1px solid #f0f0f0;">
+      <div class="container">
+        <div class="why-grid" style="gap:20px">
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-wifi"></i></div>
+            <h4>Internet FTTH WiFi 6</h4>
+            <p>Cáp quang tốc độ cao đến tận nhà, công nghệ WiFi 6 chuẩn mới, Mesh phủ sóng toàn bộ căn nhà</p>
+          </div>
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-film"></i></div>
+            <h4>TV360 – Kho giải trí</h4>
+            <p>Hàng trăm kênh HD, kho phim VOD, thể thao trực tiếp qua TV App hoặc đầu thu TV Box</p>
+          </div>
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-camera"></i></div>
+            <h4>Home Camera AI 24/7</h4>
+            <p>Camera nhận diện thông minh, lưu trữ Cloud 1–7 ngày, cảnh báo thời gian thực đến điện thoại</p>
+          </div>
+          <div class="why-card" style="padding:20px;background:#fff5f7;border-radius:12px">
+            <div class="why-icon"><i class="fas fa-tag"></i></div>
+            <h4>Chỉ cộng thêm 30.000đ</h4>
+            <p>Từ 05/3/2026: thêm TV360 + Camera chỉ cộng thêm 30.000đ/tháng so với giá FTTH đơn lẻ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section class="section-packages">
+      <div class="container">
+
+        <!-- Policy notice -->
+        <div class="policy-notice">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <h4>Chính sách giá Combo 03 dịch vụ FTTH – TV360 – Home Camera (áp dụng từ 05/3/2026)</h4>
+            <p>
+              Áp dụng cho thuê bao hòa mạng mới.
+              Giá combo = <span class="hl">Giá FTTH + 30.000đ/tháng</span>
+              (trong đó Truyền hình & Camera mỗi dịch vụ chỉ <span class="hl">15.000đ/tháng</span>).
+              Phí lưu trữ Cloud Camera theo gói Cloud 01 / 03 / 07 ngày. TV360 dùng App hoặc TV Box.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chips -->
+        <div class="combo-chips">
+          <span class="chip"><i class="fas fa-check-circle"></i> Miễn phí lắp đặt</span>
+          <span class="chip"><i class="fas fa-check-circle"></i> Thiết bị WiFi 6 chuẩn mới</span>
+          <span class="chip"><i class="fas fa-check-circle"></i> Kỹ thuật viên lắp trọn bộ 1 lần</span>
+          <span class="chip"><i class="fas fa-check-circle"></i> Hỗ trợ 24/7</span>
+        </div>
+
+        <div class="section-header" style="margin-top:32px">
+          <h2>Bảng giá gói Combo 03 dịch vụ</h2>
+          <p>Chọn gói Cloud Camera và loại thiết bị TV360 để xem giá tương ứng</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="combo-filters">
+          <div class="filter-label"><i class="fas fa-cloud" style="margin-right:5px"></i>Lưu trữ Cloud Camera</div>
+          <div class="filter-row" id="cloudFilter">
+            <button class="filter-btn active" onclick="setCloud(this,'c1')">
+              <i class="fas fa-cloud"></i> Cloud 01 ngày <span class="sub">(Cloud01_15k26)</span>
+            </button>
+            <button class="filter-btn" onclick="setCloud(this,'c3')">
+              <i class="fas fa-cloud"></i> Cloud 03 ngày <span class="sub">(Cloud03_25k26)</span>
+            </button>
+            <button class="filter-btn" onclick="setCloud(this,'c7')">
+              <i class="fas fa-cloud"></i> Cloud 07 ngày <span class="sub">(Cloud07_35k26)</span>
+            </button>
+          </div>
+
+          <div class="filter-label" style="margin-top:4px"><i class="fas fa-tv" style="margin-right:5px"></i>Thiết bị TV360</div>
+          <div class="filter-row" id="deviceFilter">
+            <button class="filter-btn active" onclick="setDevice(this,'app')">
+              <i class="fas fa-mobile-alt"></i> TV App (ứng dụng)
+            </button>
+            <button class="filter-btn" onclick="setDevice(this,'box')">
+              <i class="fas fa-hdd"></i> TV Box (đầu thu)
+            </button>
+          </div>
+        </div>
+
+        <!-- Package cards -->
+        <div class="packages-grid" id="comboGrid" style="margin-top:8px"></div>
+
+        <p style="font-size:12px;color:#aaa;margin-top:14px;text-align:center">
+          <i class="fas fa-map-marker-alt" style="color:var(--red)"></i>
+          Gói MESH áp dụng tại ngoài thành Hà Nội, TP.HCM &amp; 32 tỉnh thành. Giá chưa bao gồm VAT.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- FULL PRICING TABLE -->
+    <section style="padding:0 0 60px;background:var(--bg)">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:16px">
+          <h2>Bảng giá chi tiết các gói</h2>
+          <p>Giá cước Combo 3 Dịch vụ FTTH – TH Giải trí – Camera (VNĐ/tháng, chưa VAT)</p>
+        </div>
+        <div class="pricing-table-wrap">
+          <table class="pricing-table">
+            <thead>
+              <tr class="main-header">
+                <th rowspan="3" style="min-width:115px">Gói cước</th>
+                <th rowspan="3">Băng thông</th>
+                <th rowspan="3">Thiết bị<br><small style="font-weight:400">(chuẩn WiFi 6)</small></th>
+                <th rowspan="3" style="min-width:110px">Địa bàn áp dụng</th>
+                <th rowspan="3">FTTH<br>đơn lẻ</th>
+                <th colspan="2">Gói Cloud 01 ngày<br><small style="font-weight:400">(Cloud01_15k26)</small></th>
+                <th colspan="2">Gói Cloud 03 ngày<br><small style="font-weight:400">(Cloud03_25k26)</small></th>
+                <th colspan="2">Gói Cloud 07 ngày<br><small style="font-weight:400">(Cloud07_35k26)</small></th>
+              </tr>
+              <tr class="sub-header">
+                <th colspan="2"></th>
+                <th colspan="2"></th>
+                <th colspan="2"></th>
+              </tr>
+              <tr class="sub-header">
+                <th>TV App</th><th>TV Box</th>
+                <th>TV App</th><th>TV Box</th>
+                <th>TV App</th><th>TV Box</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NETVT01_T</td>
+                <td><span class="speed-tag">300 Mbps</span></td>
+                <td>ONT Dualband</td>
+                <td style="font-size:12px;color:#aaa;text-align:center">—</td>
+                <td class="p-ftth">195.000</td>
+                <td class="p-combo">225.000</td>
+                <td class="p-combo">245.000</td>
+                <td class="p-combo">235.000</td>
+                <td class="p-combo">255.000</td>
+                <td class="p-combo">245.000</td>
+                <td class="p-combo">265.000</td>
+              </tr>
+              <tr>
+                <td>NETVT2_T</td>
+                <td><span class="speed-tag">500 Mbps – 1 Gbps</span></td>
+                <td>ONT Dualband</td>
+                <td style="font-size:12px;color:#aaa;text-align:center">—</td>
+                <td class="p-ftth">240.000</td>
+                <td class="p-combo">270.000</td>
+                <td class="p-combo">290.000</td>
+                <td class="p-combo">280.000</td>
+                <td class="p-combo">300.000</td>
+                <td class="p-combo">290.000</td>
+                <td class="p-combo">310.000</td>
+              </tr>
+              <tr>
+                <td>MESHVT1_T</td>
+                <td><span class="speed-tag">300 Mbps</span></td>
+                <td>ONT Dualband + 1 Mesh WiFi</td>
+                <td style="font-size:11px;color:#555">Ngoài thành HNI, HCM &amp; 32 Tỉnh</td>
+                <td class="p-ftth">210.000</td>
+                <td class="p-combo">240.000</td>
+                <td class="p-combo">260.000</td>
+                <td class="p-combo">250.000</td>
+                <td class="p-combo">270.000</td>
+                <td class="p-combo">260.000</td>
+                <td class="p-combo">280.000</td>
+              </tr>
+              <tr>
+                <td>MESHVT2_T</td>
+                <td><span class="speed-tag">500 Mbps – 1 Gbps</span></td>
+                <td>ONT Dualband + 2 Mesh WiFi</td>
+                <td style="font-size:11px;color:#555">Ngoài thành HNI, HCM &amp; 32 Tỉnh</td>
+                <td class="p-ftth">245.000</td>
+                <td class="p-combo">275.000</td>
+                <td class="p-combo">295.000</td>
+                <td class="p-combo">285.000</td>
+                <td class="p-combo">305.000</td>
+                <td class="p-combo">295.000</td>
+                <td class="p-combo">315.000</td>
+              </tr>
+              <tr>
+                <td>MESHVT3_T</td>
+                <td><span class="speed-tag">500 Mbps – 1 Gbps</span></td>
+                <td>ONT Dualband + 3 Mesh WiFi</td>
+                <td style="font-size:11px;color:#555">Ngoài thành HNI, HCM &amp; 32 Tỉnh</td>
+                <td class="p-ftth">299.000</td>
+                <td class="p-combo">329.000</td>
+                <td class="p-combo">349.000</td>
+                <td class="p-combo">339.000</td>
+                <td class="p-combo">359.000</td>
+                <td class="p-combo">349.000</td>
+                <td class="p-combo">369.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:#999;margin-top:10px">
+          * Áp dụng cho thuê bao hòa mạng mới từ 05/3/2026.
+          TV360 &amp; Camera mỗi dịch vụ <strong>15.000đ/tháng</strong>.
+          Giá chưa bao gồm VAT.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHY COMBO -->
+    <section style="background:white;padding:48px 0;border-top:1px solid var(--border);">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:32px">
+          <h2 style="font-size:1.55rem;font-weight:900">Lợi ích khi chọn gói Combo Viettel</h2>
+          <p style="color:var(--text-muted);margin-top:8px">Giải pháp toàn diện — một hóa đơn, một đầu hỗ trợ</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-wifi"></i></div>
+            <h4>Internet FTTH + WiFi 6 Mesh</h4>
+            <p>Cáp quang tốc độ cao đến 1 Gbps, WiFi 6 phủ sóng rộng, kết nối ổn định cho tất cả thiết bị trong nhà</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-tv"></i></div>
+            <h4>TV360 – Hàng trăm kênh HD</h4>
+            <p>Kho phim VOD không giới hạn, kênh giải trí phong phú, xem qua TV App hoặc đầu thu TV Box hiện đại</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Home Camera AI – An ninh thông minh</h4>
+            <p>Nhận diện người &amp; phương tiện, lưu Cloud 1–7 ngày, cảnh báo thời thực đến điện thoại 24/7</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-percentage"></i></div>
+            <h4>Tiết kiệm hơn đăng ký riêng</h4>
+            <p>Từ 05/3/2026 chỉ cộng thêm 30.000đ so với giá Internet đơn lẻ để có đủ TV360 &amp; Camera</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-tools"></i></div>
+            <h4>Lắp đặt trọn bộ trong 1 lần</h4>
+            <p>Kỹ thuật viên Viettel lắp Modem, đầu thu TV và Camera cùng lúc, nhanh chóng, gọn gàng</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-headset"></i></div>
+            <h4>Hỗ trợ 24/7 từ một đầu mối</h4>
+            <p>Một số hotline, một app Viettel Home quản lý toàn bộ Internet, TV và Camera tại nhà</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="promo-banner" style="padding-bottom:80px">
+      <div class="container">
+        <div class="promo-inner" style="justify-content:space-between;text-align:left">
+          <div>
+            <h2 style="color:white;font-size:28px;margin-bottom:12px">Đăng ký Combo ngay hôm nay!</h2>
+            <p style="color:rgba(255,255,255,0.85);font-size:15px">Tư vấn miễn phí, lắp đặt nhanh trong ngày, ưu đãi cho thuê bao mới</p>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="tel:18008098" class="btn btn-white"><i class="fas fa-phone"></i> Gọi 18008098</a>
+            <a href="dang-ky.html" class="btn btn-outline-white"><i class="fas fa-file-signature"></i> Đăng ký online</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <img src="images/viettel-wordmark.svg" alt="viettel" class="logo-wordmark" />
+            <p>Hệ thống bán hàng Viettel Telecom – Nhà cung cấp viễn thông hàng đầu Việt Nam.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Sản phẩm</h4>
+            <ul>
+              <li><a href="internet.html">Internet cáp quang</a></li>
+              <li><a href="tv360.html">TV360</a></li>
+              <li><a href="camera.html">Camera</a></li>
+              <li><a href="combo.html">Combo</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hỗ trợ</h4>
+            <ul>
+              <li><a href="#">Hướng dẫn đăng ký</a></li>
+              <li><a href="#">Chính sách bảo mật</a></li>
+              <li><a href="#">Điều khoản dịch vụ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Liên hệ</h4>
+            <ul class="contact-list">
+              <li><i class="fas fa-phone"></i> <strong>18008098</strong></li>
+              <li><i class="fas fa-envelope"></i> hotro@viettel.vn</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Viettel Telecom. Bảo lưu mọi quyền.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- MODAL ĐĂNG NHẬP OTP -->
+  <div class="login-modal-overlay" id="loginModalOverlay">
+    <div class="login-modal">
+      <div class="lm-screen" id="lmScreenPhone">
+        <button class="lm-close" id="lmClose"><i class="fas fa-times"></i></button>
+        <h2 class="lm-title">Đăng nhập</h2>
+        <p class="lm-subtitle">Lựa chọn dịch vụ</p>
+        <div class="lm-tabs">
+          <button class="lm-tab active" data-tab="mobile"><i class="fas fa-mobile-alt"></i> Di động</button>
+          <button class="lm-tab" data-tab="internet"><i class="fas fa-tv"></i> Internet/TV</button>
+        </div>
+        <div class="lm-input-wrap">
+          <label>Số điện thoại</label>
+          <input type="tel" id="lmPhone" placeholder="" maxlength="11" autocomplete="tel" />
+        </div>
+        <button class="lm-btn-otp" id="lmBtnOTP" disabled>Đăng nhập bằng OTP</button>
+        <div class="lm-divider">hoặc đăng nhập bằng</div>
+        <div class="lm-alt-methods">
+          <button class="lm-alt-btn" id="lmBtnPassword"><i class="fas fa-lock"></i><span>Mật khẩu</span></button>
+          <button class="lm-alt-btn" id="lmBtnQR"><i class="fas fa-qrcode"></i><span>QR Code</span></button>
+        </div>
+      </div>
+      <div class="lm-screen hidden" id="lmScreenOTP">
+        <button class="lm-back" id="lmBack"><i class="fas fa-chevron-left"></i></button>
+        <button class="lm-close" id="lmClose2"><i class="fas fa-times"></i></button>
+        <h2 class="lm-title" style="margin-top:10px">Nhập mã xác nhận</h2>
+        <p class="lm-otp-desc">Quý khách vui lòng nhập mã OTP được gửi về số điện thoại
+          <strong id="lmPhoneDisplay"></strong> để thực hiện đăng nhập.</p>
+        <div class="lm-otp-inputs">
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+          <input class="lm-otp-box" type="text" maxlength="1" inputmode="numeric" />
+        </div>
+        <div class="lm-resend">
+          <button class="lm-resend-btn" id="lmResend" disabled>Gửi lại OTP
+            <span class="lm-resend-count" id="lmResendCount"></span>
+          </button>
+        </div>
+        <div class="lm-expiry" id="lmExpiry">OTP hết hạn sau 4:59</div>
+        <div class="lm-otp-actions">
+          <button class="lm-cancel" id="lmCancel">Hủy</button>
+          <button class="lm-confirm" id="lmConfirm" disabled>Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/store-locator.js"></script>
+  <script>
+    /* ==========================================
+       COMBO PAGE – PRICING DATA & CARD RENDERER
+       ==========================================
+       Data source: Chính sách Combo 03 dịch vụ
+       FTTH – TV360 – Home Camera, áp dụng từ 05/3/2026
+       Giá = Giá FTTH + 30.000đ (TV 15K + Camera 15K)
+    */
+    const PACKAGES = [
+      {
+        code: 'NETVT01_T', type: 'Gói cơ bản',
+        speed: '300 Mbps', device: 'ONT Dualband (WiFi 6)',
+        ftth: 195000, area: null, featured: false, badge: null,
+        prices: { c1_app:225000, c1_box:245000, c3_app:235000, c3_box:255000, c7_app:245000, c7_box:265000 }
+      },
+      {
+        code: 'NETVT2_T', type: 'Gói tốc độ cao',
+        speed: '500 Mbps – 1 Gbps', device: 'ONT Dualband (WiFi 6)',
+        ftth: 240000, area: null, featured: true, badge: 'PHỔ BIẾN',
+        prices: { c1_app:270000, c1_box:290000, c3_app:280000, c3_box:300000, c7_app:290000, c7_box:310000 }
+      },
+      {
+        code: 'MESHVT1_T', type: 'Gói Mesh 1 điểm',
+        speed: '300 Mbps', device: 'ONT Dualband + 1 Mesh WiFi 6',
+        ftth: 210000, area: 'Ngoài thành HNI, HCM & 32 Tỉnh', featured: false, badge: null,
+        prices: { c1_app:240000, c1_box:260000, c3_app:250000, c3_box:270000, c7_app:260000, c7_box:280000 }
+      },
+      {
+        code: 'MESHVT2_T', type: 'Gói Mesh 2 điểm',
+        speed: '500 Mbps – 1 Gbps', device: 'ONT Dualband + 2 Mesh WiFi 6',
+        ftth: 245000, area: 'Ngoài thành HNI, HCM & 32 Tỉnh', featured: false, badge: 'GIÁ TRỊ NHẤT',
+        prices: { c1_app:275000, c1_box:295000, c3_app:285000, c3_box:305000, c7_app:295000, c7_box:315000 }
+      },
+      {
+        code: 'MESHVT3_T', type: 'Gói Mesh 3 điểm',
+        speed: '500 Mbps – 1 Gbps', device: 'ONT Dualband + 3 Mesh WiFi 6',
+        ftth: 299000, area: 'Ngoài thành HNI, HCM & 32 Tỉnh', featured: false, badge: null,
+        prices: { c1_app:329000, c1_box:349000, c3_app:339000, c3_box:359000, c7_app:349000, c7_box:369000 }
+      }
+    ];
+
+    const CLOUD_META = {
+      c1: { label: 'Cloud 01 ngày', icon: 'fa-cloud' },
+      c3: { label: 'Cloud 03 ngày', icon: 'fa-cloud' },
+      c7: { label: 'Cloud 07 ngày', icon: 'fa-cloud' }
+    };
+
+    let selCloud  = 'c1';
+    let selDevice = 'app';
+
+    function fmtPrice(n) {
+      const v = Number(n);
+      if (v >= 1000000) {
+        const m = v / 1000000;
+        return m % 1 === 0 ? m + ' Tr' : m.toFixed(1) + ' Tr';
+      }
+      return Math.round(v / 1000) + 'K';
+    }
+
+    function fmtVnd(n) { return Number(n).toLocaleString('vi-VN') + 'đ'; }
+
+    function renderCards() {
+      const key = selCloud + '_' + selDevice;
+      const cloudLabel  = CLOUD_META[selCloud].label;
+      const deviceLabel = selDevice === 'app' ? 'TV App' : 'TV Box';
+
+      document.getElementById('comboGrid').innerHTML = PACKAGES.map(pkg => {
+        const price   = pkg.prices[key];
+        const oldPrice = pkg.ftth + 40000; // old policy: +40k
+        const saving  = oldPrice - price;   // always > 0 since new policy saves 10k
+
+        const isFeatured = pkg.featured || pkg.badge === 'GIÁ TRỊ NHẤT';
+        const btnClass   = isFeatured ? 'btn btn-primary' : 'btn btn-outline-red';
+
+        return `
+        <div class="package-card${isFeatured ? ' featured' : ''}">
+          ${pkg.badge ? `<div class="badge-hot">${pkg.badge}</div>` : ''}
+          <div class="package-header">
+            <span class="package-type">${pkg.type}</span>
+            <h3>${pkg.code}</h3>
+          </div>
+          <div class="package-price">
+            <span class="price">${fmtPrice(price).replace(/(\d)(K|Tr)/, '$1<sup>$2</sup>')}</span>
+            <span class="period">/tháng</span>
+          </div>
+          <div style="text-align:center;padding:0 16px 4px">
+            <div class="pkg-ftth-compare">FTTH đơn lẻ: ${fmtVnd(pkg.ftth)}</div>
+            ${saving > 0 ? `<span class="pkg-saving"><i class="fas fa-tag"></i> Tiết kiệm ${fmtPrice(saving)}</span>` : ''}
+            ${pkg.area ? `<div class="pkg-area"><i class="fas fa-map-marker-alt"></i>${pkg.area}</div>` : ''}
+          </div>
+          <ul class="package-features">
+            <li><i class="fas fa-check"></i> Internet <strong>${pkg.speed}</strong></li>
+            <li><i class="fas fa-check"></i> Thiết bị: <strong>${pkg.device}</strong></li>
+            <li><i class="fas fa-check"></i> TV360 qua <strong>${deviceLabel}</strong></li>
+            <li><i class="fas fa-check"></i> Home Camera + lưu <strong>${cloudLabel}</strong></li>
+            <li><i class="fas fa-check"></i> Không giới hạn dung lượng Internet</li>
+            <li><i class="fas fa-check"></i> Miễn phí lắp đặt, hỗ trợ 24/7</li>
+          </ul>
+          <a href="dang-ky.html?goi=${pkg.code}&cloud=${selCloud}&device=${selDevice}" class="${btnClass}">
+            Đăng ký ${pkg.code}
+          </a>
+        </div>`;
+      }).join('');
+    }
+
+    function setCloud(btn, cloud) {
+      document.querySelectorAll('#cloudFilter .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selCloud = cloud;
+      renderCards();
+    }
+
+    function setDevice(btn, device) {
+      document.querySelectorAll('#deviceFilter .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selDevice = device;
+      renderCards();
+    }
+
+    // Header scroll + back-to-top
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+      document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 300);
+    });
+    document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+    // Init render
+    renderCards();
+  </script>
+</body>
+</html>
